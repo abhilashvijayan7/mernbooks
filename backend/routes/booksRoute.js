@@ -20,6 +20,7 @@ router.post("/", async (req, res) => {
         const book = await Book.create(newBook);
         return res.status(201).send(book);
       }
+      
     } catch (error) {
       console.log(error.message);
       res.status(500).send({ message: error.message });
@@ -48,7 +49,7 @@ router.post("/", async (req, res) => {
       res.status(500).send({ message: error.message });
     }
   });
-  // Route for Update a Book
+  // Route for Update a Bookdddd
   
   router.put("/:id", async (req, res) => {
     try {
@@ -75,7 +76,7 @@ router.post("/", async (req, res) => {
       if (!result) {
         res.status(404).send({ message: "Book not found" });
       } else {
-        res.status(200).send({ message: "Book Deleted successfully" });
+        res.status(204).send({ message: "Book Deleted successfully" });
       }
     } catch (error) {
       console.log(error.message);

@@ -14,7 +14,7 @@ const Home = () => {
   useEffect(() => {
     setLoading(true);
     axios
-      .get("https://bookstore-mern-3dhd.onrender.com/books")
+      .get("http://localhost:5555/books")
       .then((response) => {
         if (response.data) {
           setBooks(response.data);
@@ -29,6 +29,7 @@ const Home = () => {
         setLoading(false);
       });
   }, []);
+  
   return (
     <div className="p-4">
       <div className="flex justify-between items-center">
@@ -37,6 +38,8 @@ const Home = () => {
           <MdOutlineAddBox className="text-sky-800 text-4xl" />
         </Link>
       </div>
+
+      
       {loading ? (
         <Spinner />
       ) : (
