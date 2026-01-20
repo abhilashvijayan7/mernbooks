@@ -20,7 +20,7 @@ const CreateBooks = () => {
     };
     setLoading(true);
     axios
-      .post(" http://localhost:5555/books", data)
+      .post(" /books", data)
       .then(() => {
         setLoading(false);
         navigate("/");
